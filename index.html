@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy birthday, Param</title>
+<meta name="claude:search" content="An interactive birthday card. It opens from a sealed envelope into six sections to tap through: a story timeline, reasons cards that flip, love coupons to redeem, a quiz with teasing answers, a letter, and a cake with candles to blow out. Dark night-blue page with gold lines, postmarks and typewriter labels, like a travel journal, with bright playful tiles and confetti. Also called a digital greeting card or e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Special+Elite&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One world: a night-blue travel journal with gold ink. Layout: single phone-width column, one view at a time. */
+  --night:#111a2b; --deep:#0b1220; --page:#f3e9d6; --ink:#2a2233; --gold:#d9b36a; --rose:#c9727f; --mist:#9fb0c7;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif; --label:"Special Elite","Courier New",monospace; --body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--deep);color:var(--page);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -10%,#1d2b47 0,transparent 60%),radial-gradient(circle at 20% 30%,rgba(217,179,106,.07) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 1px,transparent 2px);background-size:auto,140px 140px,190px 190px}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{max-width:560px;margin:0 auto;padding:22px 18px 56px}
+.view{display:none}.view.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,13vw,68px);font-style:italic;color:var(--gold)}
+h2{font-size:clamp(34px,9vw,46px);font-style:italic}
+.eyebrow{font:400 12.5px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.lead{color:#d8cdb9;max-width:34ch}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border:0;margin:22px 0}
+.back{background:none;border:1px solid rgba(217,179,106,.45);border-radius:999px;padding:8px 16px;font:400 13px var(--label);letter-spacing:.08em;color:var(--gold);margin-bottom:22px}
+.back:hover{background:rgba(217,179,106,.12)}
+.head{display:grid;gap:8px;margin-bottom:22px}
+
+/* cover */
+#cover{text-align:center;padding-top:6vh}
+.envelope{position:relative;margin:30px auto 26px;width:min(100%,380px);aspect-ratio:3/2;background:var(--page);border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.5);overflow:hidden}
+.envelope::before,.envelope::after{content:"";position:absolute;inset:0}
+.envelope::before{background:linear-gradient(to bottom right,transparent 49.6%,rgba(42,34,51,.16) 50%,transparent 50.6%),linear-gradient(to bottom left,transparent 49.6%,rgba(42,34,51,.16) 50%,transparent 50.6%)}
+.envelope::after{clip-path:polygon(0 0,100% 0,50% 58%);background:#e7d9bf;border-bottom:1px solid rgba(42,34,51,.2);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:2;width:92px;height:92px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d4606f,#8f2f3d 70%);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 5px rgba(255,255,255,.12);color:#fbe9d6;font:italic 600 34px var(--display);transition:transform .2s}
+.seal:hover{transform:translate(-50%,-50%) scale(1.06)}
+.addr{position:absolute;left:0;right:0;bottom:12%;z-index:1;color:var(--ink);font:400 13px var(--label);letter-spacing:.1em}
+.btn{display:inline-block;background:var(--gold);color:#1b1408;border:0;border-radius:999px;padding:13px 26px;font:600 16px var(--body)}
+.btn:hover{filter:brightness(1.08)}
+
+/* menu */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;text-align:left;background:var(--page);color:var(--ink);border:0;border-radius:8px;padding:16px 14px 14px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .18s}
+.tile:hover{transform:translateY(-3px) rotate(-.6deg)}
+.tile::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(42,34,51,.28);border-radius:5px;pointer-events:none}
+.tile b{font:italic 600 25px/1.05 var(--display)}
+.tile span{font:400 11.5px var(--label);letter-spacing:.1em;text-transform:uppercase;color:#7a5f52}
+.tile:nth-child(3n+1){background:#f3e9d6}.tile:nth-child(3n+2){background:#ead9c9}.tile:nth-child(3n){background:#dfe3d3}
+.tile.wide{grid-column:1/-1;min-height:96px;background:#8f2f3d;color:#fbe9d6}.tile.wide span{color:#f1c9b6}.tile.wide::after{border-color:rgba(251,233,214,.4)}
+
+/* fun */
+.tile i{font-style:normal;font-size:30px;line-height:1}
+.tiles .tile:nth-child(1){background:#f6cf6b;transform:rotate(-1.2deg)}.tiles .tile:nth-child(2){background:#f4978a;transform:rotate(1deg)}
+.tiles .tile:nth-child(3){background:#8fd0c4;transform:rotate(.8deg)}.tiles .tile:nth-child(4){background:#c9b6f2;transform:rotate(-1deg)}
+.tiles .tile:nth-child(5){background:#f3e9d6;transform:rotate(-.6deg)}.tiles .tile:nth-child(6){background:#f7b8cf;transform:rotate(1.3deg)}
+.tiles .tile:hover,.tiles .tile:active{transform:scale(1.04) rotate(0)}
+.dare{text-align:center;margin-top:26px;display:grid;gap:10px;justify-items:center}
+.nope{background:#e5484d;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:600 15px var(--body);box-shadow:0 6px 0 #9c2a2e;transition:transform .08s,box-shadow .08s}
+.nope:active{transform:translateY(5px);box-shadow:0 1px 0 #9c2a2e}
+#nopeMsg{min-height:1.6em;margin:0;color:var(--gold);font:italic 600 22px/1.2 var(--display)}
+.seal{animation:wob 2.2s ease-in-out infinite}
+@keyframes wob{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:#1a2740;border:1px solid rgba(217,179,106,.45);border-radius:10px;padding:14px 16px;font:600 16.5px var(--body)}
+.opt:hover{background:#22345a}.opt.right{background:#2f8f6b;border-color:#2f8f6b;color:#fff}.opt.wrong{background:#7a2b33;border-color:#7a2b33;color:#fff}
+.opt:disabled{cursor:default}
+.verdict{min-height:3.2em;margin:16px 0 14px;color:var(--gold);font:italic 600 23px/1.25 var(--display)}
+
+/* story */
+.line{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid rgba(217,179,106,.5);display:grid;gap:26px}
+.line li{position:relative;display:grid;gap:6px}
+.line li::before{content:"";position:absolute;left:-28px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--deep)}
+.when{font:400 12.5px var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.line h3{font:italic 600 27px/1.1 var(--display);margin:0}
+.line p{margin:0;color:#d8cdb9}
+.snap{background:var(--page);padding:7px 7px 9px;border-radius:3px;box-shadow:0 10px 22px rgba(0,0,0,.4);margin-top:8px;max-width:300px;transform:rotate(-1.2deg)}
+.line li:nth-child(even) .snap{transform:rotate(1.3deg)}
+
+/* reasons */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flip{position:relative;min-height:150px;border:0;border-radius:8px;padding:14px;text-align:center;background:#1a2740;border:1px solid rgba(217,179,106,.4);display:grid;place-items:center;transition:background .25s,color .25s}
+.flip .q{font:italic 600 40px var(--display);color:var(--gold)}
+.flip .a{display:none;font-size:15px;line-height:1.45;color:var(--ink)}
+.flip[aria-pressed="true"]{background:var(--page)}
+.flip[aria-pressed="true"] .q{display:none}.flip[aria-pressed="true"] .a{display:block}
+.hint{font:400 12.5px var(--label);color:var(--mist);letter-spacing:.06em;margin:14px 0 0}
+
+/* coupons */
+.coupons{display:grid;gap:12px}
+.coupon{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:var(--page);color:var(--ink);border-radius:8px;padding:14px 14px 14px 18px;border-left:6px solid var(--rose);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.coupon small{display:block;font:400 11.5px var(--label);letter-spacing:.12em;text-transform:uppercase;color:#7a5f52}
+.coupon b{font:italic 600 24px/1.1 var(--display)}
+.coupon button{background:var(--ink);color:var(--page);border:0;border-radius:999px;padding:9px 16px;font:600 13.5px var(--body)}
+.coupon.used{opacity:.62;border-left-color:#8a8a8a}.coupon.used b{text-decoration:line-through}
+.coupon.used button{background:none;color:var(--ink);border:1px solid var(--ink)}
+
+/* letter */
+.paper{background:var(--page);color:var(--ink);border-radius:4px;padding:26px 22px 28px;box-shadow:0 16px 34px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 31px,rgba(42,34,51,.09) 31px 32px)}
+.paper p{margin:0 0 16px;font:500 20px/32px var(--display)}
+.paper .sign{font:italic 600 28px/32px var(--display);text-align:right;margin:8px 0 0}
+
+/* wish */
+#wish{text-align:center}
+.cake{position:relative;width:230px;margin:34px auto 20px}
+.candles{display:flex;justify-content:center;gap:26px;height:62px;align-items:flex-end}
+.candle{position:relative;width:9px;height:40px;border-radius:2px;background:repeating-linear-gradient(135deg,#f3e9d6 0 5px,var(--rose) 5px 10px)}
+.flame{position:absolute;left:50%;bottom:100%;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb52e 60%,transparent 72%);animation:flick 1s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(.88,1.1) rotate(-3deg)}}
+.out .flame{animation:none;opacity:0;transition:opacity .5s}
+.tier{height:46px;border-radius:8px 8px 0 0;background:linear-gradient(#f3e9d6 0 30%,#c9727f 30%)}
+.tier.b{height:54px;margin:0 -24px;background:linear-gradient(#f3e9d6 0 26%,#8f2f3d 26%);border-radius:8px}
+.plate{height:8px;margin:0 -44px;border-radius:999px;background:var(--gold)}
+#wishMsg{min-height:5.5em;margin:22px auto 0;max-width:30ch}
+#wishMsg strong{display:block;font:italic 600 34px/1.1 var(--display);color:var(--gold);margin-bottom:8px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+footer{margin-top:34px;text-align:center;font:400 12px var(--label);letter-spacing:.1em;color:var(--mist)}
+@media (max-width:360px){.tiles,.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* colour all the way through: each section wears its tile's colour */
+body{background-image:radial-gradient(1200px 600px at 50% -10%,#1d2b47 0,transparent 60%),radial-gradient(circle at 12% 18%,rgba(246,207,107,.55) 0 3px,transparent 4px),radial-gradient(circle at 78% 42%,rgba(244,151,138,.5) 0 3px,transparent 4px),radial-gradient(circle at 40% 80%,rgba(143,208,196,.5) 0 2.5px,transparent 3.5px),radial-gradient(circle at 90% 88%,rgba(201,182,242,.5) 0 3px,transparent 4px);background-size:auto,210px 230px,260px 250px,190px 210px,300px 280px}
+#story{--acc:#f6cf6b}#reasons{--acc:#f4978a}#quiz{--acc:#8fd0c4}#coupons{--acc:#c9b6f2}#letter{--acc:#ffd9a0}#wish{--acc:#f7b8cf}
+.view[data-view]:not(#cover):not(#menu) .head{position:relative;background:var(--acc);color:var(--ink);padding:18px 64px 20px 18px;border-radius:16px;transform:rotate(-1.2deg);box-shadow:0 9px 0 rgba(0,0,0,.28);margin:6px 2px 30px;justify-items:start!important;text-align:left}
+.view:not(#cover):not(#menu) .head .eyebrow{color:#5b4756}.view:not(#cover):not(#menu) .head .lead{color:var(--ink)}
+.head[data-e]::after{content:attr(data-e);position:absolute;right:10px;top:-20px;font-size:50px;line-height:1;transform:rotate(12deg);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px}}
+.view .back{border:0;background:var(--acc,var(--gold));color:var(--ink);font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.view:not(#cover):not(#menu) .btn{background:var(--acc);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.rule{height:6px;border-radius:9px;background:repeating-linear-gradient(90deg,#f6cf6b 0 22px,#f4978a 22px 44px,#8fd0c4 44px 66px,#c9b6f2 66px 88px,#f7b8cf 88px 110px)}
+.line{border-left:4px dotted var(--acc)}
+.line li::before{width:16px;height:16px;left:-33px;top:4px}
+.line li:nth-child(5n+1){--c:#f6cf6b}.line li:nth-child(5n+2){--c:#f4978a}.line li:nth-child(5n+3){--c:#8fd0c4}.line li:nth-child(5n+4){--c:#c9b6f2}.line li:nth-child(5n){--c:#f7b8cf}
+.line li::before{background:var(--c)}
+.when{justify-self:start;background:var(--c);color:var(--ink);padding:5px 11px 3px;border-radius:999px;transform:rotate(-1.4deg);font-weight:700}
+.line h3{font-size:30px}.snap{border-bottom:10px solid var(--c)}
+.flip{border:0;transition:transform .2s,background .25s}
+.flip:nth-child(6n+1){background:#f6cf6b}.flip:nth-child(6n+2){background:#f4978a}.flip:nth-child(6n+3){background:#8fd0c4}.flip:nth-child(6n+4){background:#c9b6f2}.flip:nth-child(6n+5){background:#f7b8cf}.flip:nth-child(6n){background:#ffd9a0}
+.flip:nth-child(odd){transform:rotate(-1.3deg)}.flip:nth-child(even){transform:rotate(1.1deg)}
+.flip .q{color:var(--ink);font-size:52px}.flip[aria-pressed="true"]{background:var(--page);transform:scale(1.03);box-shadow:0 0 0 4px var(--acc)}
+.flip .a{font-weight:600}
+.opt{border:0;color:var(--ink);font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.opt:nth-child(1){background:#f6cf6b}.opt:nth-child(2){background:#f4978a}.opt:nth-child(3){background:#c9b6f2}.opt:nth-child(4){background:#f7b8cf}
+.opt:hover{filter:brightness(1.07)}.opt.right{background:#3fbf8a;color:#fff}.opt.wrong{background:#e5484d;color:#fff}
+.opt:disabled:not(.right):not(.wrong){opacity:.55}
+.verdict{color:var(--acc);font-size:25px}
+.coupon{position:relative;border-left:0;border-radius:14px;box-shadow:0 7px 0 rgba(0,0,0,.28)}
+.coupon:nth-child(6n+1){background:#f6cf6b}.coupon:nth-child(6n+2){background:#f4978a}.coupon:nth-child(6n+3){background:#8fd0c4}.coupon:nth-child(6n+4){background:#c9b6f2}.coupon:nth-child(6n+5){background:#f7b8cf}.coupon:nth-child(6n){background:#ffd9a0}
+.coupon:nth-child(odd){transform:rotate(-.8deg)}.coupon:nth-child(even){transform:rotate(.8deg)}
+.coupon small{color:#5b4756}.coupon.used{opacity:.75}
+.coupon.used::after{content:"REDEEMED";position:absolute;right:14px;top:-12px;transform:rotate(6deg);border:3px solid #b3262b;color:#b3262b;padding:2px 10px;border-radius:6px;font:400 14px var(--label);letter-spacing:.12em;background:#fff}
+.paper{position:relative;margin-top:26px;transform:rotate(.5deg)}
+.paper::before,.paper::after{content:"";position:absolute;top:-13px;width:96px;height:26px;opacity:.92}
+.paper::before{left:18px;transform:rotate(-5deg);background:repeating-linear-gradient(45deg,#f4978a 0 8px,#f7b8cf 8px 16px)}
+.paper::after{right:18px;transform:rotate(4deg);background:repeating-linear-gradient(45deg,#8fd0c4 0 8px,#f6cf6b 8px 16px)}
+.balloons{display:flex;justify-content:center;gap:14px;height:96px;margin-top:8px}
+.balloons span{width:44px;height:56px;border-radius:50% 50% 48% 48%;position:relative;animation:float 3s ease-in-out infinite}
+.balloons span::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:34px;background:rgba(243,233,214,.6)}
+.balloons span:nth-child(1){background:#f6cf6b}.balloons span:nth-child(2){background:#f4978a;animation-delay:-.6s}.balloons span:nth-child(3){background:#8fd0c4;animation-delay:-1.2s}.balloons span:nth-child(4){background:#c9b6f2;animation-delay:-1.8s}.balloons span:nth-child(5){background:#f7b8cf;animation-delay:-2.4s}
+@keyframes float{50%{translate:0 -12px;rotate:4deg}}
+#wishMsg strong{color:var(--acc)}
+#wish .btn{font-size:18px;padding:15px 30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+
+<section class="view on" id="cover" data-view="cover">
+  <p class="eyebrow">25 December 2026 · handle with care, contains feelings</p>
+  <h1>For Param, my favourite person</h1>
+  <div class="envelope">
+    <button class="seal" data-go="menu" aria-label="Open your card">G</button>
+    <div class="addr">TO: PARAM · FROM: GARIMA</div>
+  </div>
+  <button class="btn" data-go="menu">Open your card</button>
+</section>
+
+<section class="view" id="menu" data-view="menu">
+  <div class="head">
+    <p class="eyebrow">Level 29 unlocked</p>
+    <h1>Happy birthday, Param!</h1>
+    <p class="lead">Six little things I made for you. Open them in any order. Warning: one of them is a test.</p>
+  </div>
+  <div class="tiles">
+    <button class="tile" data-go="story"><i>🗺️</i><b>Our story</b><span>Pushkar to today</span></button>
+    <button class="tile" data-go="reasons"><i>💛</i><b>Why you</b><span>12 cards to turn</span></button>
+    <button class="tile" data-go="quiz"><i>🧠</i><b>The Param quiz</b><span>6 questions, no cheating</span></button>
+    <button class="tile" data-go="coupons"><i>🎟️</i><b>Love coupons</b><span>6 to redeem</span></button>
+    <button class="tile" data-go="letter"><i>💌</i><b>A letter</b><span>Read it slowly</span></button>
+    <button class="tile" data-go="wish"><i>🎂</i><b>Your cake</b><span>Three candles</span></button>
+  </div>
+  <div class="dare"><button class="nope" id="nope">Do not press this button</button><p id="nopeMsg" aria-live="polite"></p></div>
+</section>
+
+<section class="view" id="story" data-view="story">
+  <button class="back" data-go="menu">&larr; Back to the card</button>
+  <div class="head"><p class="eyebrow">Since February 2024</p><h2>Our story</h2></div>
+  <ol class="line">
+    <li><span class="when">24 Jan to 4 Feb 2024 · Pushkar</span><h3>Ten days of silence</h3><p>A Vipassana course, then seven of us in one hostel, walking around Pushkar. One of the seven was you.</p><div class="snap"><img src="img/pushkar.jpg" alt="Our group in Pushkar after the course" loading="lazy"></div></li>
+    <li><span class="when">April 2024 · Sar Pass</span><h3>Two friends, one mountain</h3><p>We had barely spoken in months. We booked the same trek anyway, and came down as best friends.</p><div class="snap"><img src="img/sarpass.jpg" alt="You on the Sar Pass trek" loading="lazy"></div></li>
+    <li><span class="when">31 July 2024 · Banswara</span><h3>The midnight surprise</h3><p>Twelve o'clock on my birthday. You, standing outside my house with a cake, all the way from Chandigarh.</p></li>
+    <li><span class="when">19 September 2024</span><h3>And then, us</h3><p>The day we stopped calling it friendship.</p></li>
+    <li><span class="when">December 2024 · Rann of Kutch</span><h3>White sand and you</h3><p>Salt to the horizon, a tent under the stars, and your birthday in the desert.</p><div class="snap"><img src="img/kutch.jpg" alt="The two of us at the Rann of Kutch" loading="lazy"></div></li>
+    <li><span class="when">March 2025 · Mohanchatti, Rishikesh</span><h3>Seven slow days</h3><p>The river, the hills, and Holi colours all over your face.</p><div class="snap"><img src="img/holi.jpg" alt="The two of us covered in Holi colours" loading="lazy"></div></li>
+    <li><span class="when">25 May 2025</span><h3>Our Roka</h3><p>Officially yours.</p></li>
+    <li><span class="when">7 June 2025</span><h3>We got married</h3><p>The best day. I would do it again tomorrow.</p><div class="snap"><img src="img/wedding.jpg" alt="The two of us on our wedding day" loading="lazy"></div></li>
+    <li><span class="when">March 2026 · Bir Billing</span><h3>We learnt to fly</h3><p>We ran off a mountain together. I would follow you off any of them.</p><div class="snap"><img src="img/bir.jpg" alt="The two of us in paragliding gear at Bir Billing" loading="lazy"></div></li>
+    <li><span class="when">June 2026 · Hampta Pass</span><h3>One year, one more pass</h3><p>A year of being married, and another summit with the same trek partner.</p><div class="snap"><img src="img/hampta.jpg" alt="The two of us holding the Hampta Pass completion banner" loading="lazy"></div></li>
+    <li><span class="when">25 December 2026</span><h3>Today</h3><p>You are twenty nine, and I get to celebrate you. To be continued.</p></li>
+  </ol>
+  <hr class="rule"><button class="btn" data-go="reasons">Next: why you</button>
+</section>
+
+<section class="view" id="quiz" data-view="quiz">
+  <button class="back" data-go="menu">&larr; Back to the card</button>
+  <div class="head"><p class="eyebrow" id="qStep">Question 1 of 6</p><h2 id="qText"></h2></div>
+  <div class="opts" id="qOpts"></div>
+  <p class="verdict" id="qSay" aria-live="polite"></p>
+  <button class="btn" id="qNext" hidden>Next question</button>
+</section>
+
+<section class="view" id="reasons" data-view="reasons">
+  <button class="back" data-go="menu">&larr; Back to the card</button>
+  <div class="head"><p class="eyebrow">Tap a card to turn it</p><h2>Why you</h2></div>
+  <div class="cards" id="cards"></div>
+  <p class="hint">There are more than twelve. These are the ones that fit on a phone.</p>
+  <hr class="rule"><button class="btn" data-go="quiz">Next: the Param quiz</button>
+</section>
+
+<section class="view" id="coupons" data-view="coupons">
+  <button class="back" data-go="menu">&larr; Back to the card</button>
+  <div class="head"><p class="eyebrow">Valid for a lifetime</p><h2>Love coupons</h2><p class="lead">Tap Redeem, then show me your screen. No expiry, no refunds.</p></div>
+  <div class="coupons" id="couponList"></div>
+  <hr class="rule"><button class="btn" data-go="letter">Next: a letter</button>
+</section>
+
+<section class="view" id="letter" data-view="letter">
+  <button class="back" data-go="menu">&larr; Back to the card</button>
+  <div class="head"><p class="eyebrow">For you, on your birthday</p><h2>A letter</h2></div>
+  <div class="paper">
+    <p>Dear Param,</p>
+    <p>Two years ago I went to Pushkar to sit in silence for ten days. I came back with the person I now share my whole life with. I still cannot explain how that happened.</p>
+    <p>You are the friend who walked beside me up Sar Pass, the one who stood outside my door at midnight with a cake, and the husband who makes an ordinary day at home feel like enough.</p>
+    <p>Thank you for your patience, your silly jokes and your steady hands. Thank you for choosing me, every day, without making it look like effort.</p>
+    <p>I hope this year gives you as much as you give everyone around you. Happy birthday.</p>
+    <p class="sign">Yours, always<br>Garima</p>
+  </div>
+  <hr class="rule"><button class="btn" data-go="wish">Last one: your cake</button>
+</section>
+
+<section class="view" id="wish" data-view="wish">
+  <button class="back" data-go="menu">&larr; Back to the card</button>
+  <div class="head" style="justify-items:center"><p class="eyebrow">Close your eyes first</p><h2>Make a wish</h2></div>
+  <div class="balloons" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="cake" id="cake">
+    <div class="candles"><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div></div>
+    <div class="tier"></div><div class="tier b"></div><div class="plate"></div>
+  </div>
+  <button class="btn" id="blow">Blow out the candles</button>
+  <div id="wishMsg" aria-live="polite"></div>
+</section>
+
+<footer>Made with love · 25 . 12 . 2026</footer>
+</main>
+
+<script>
+const REASONS=["You travelled from Chandigarh to Banswara just to say happy birthday at midnight.","You make every mountain feel smaller.","You sat in silence for ten days and still have the most to say to me.","You laugh with your whole face.","You carry the heavy bag without being asked.","You remember the small things I mention once.","You are my favourite notification.","You turned a trek buddy into a best friend, and a best friend into a wife.","You are kind to people who can do nothing for you.","You let me be fully myself.","You think you are the funny one. Annoyingly, you are.","With you, I am home wherever we are."];
+const COUPONS=["One chai date","One long drive","Breakfast in bed","One movie night, your pick","A weekend trek","Unlimited hugs"];
+const VIEWS=["cover","menu","story","quiz","reasons","coupons","letter","wish"];
+const $=s=>document.querySelector(s);
+
+function show(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"cover";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.dataset.view===v));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",show);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){const first=location.hash.slice(1)in{"":1,cover:1}&&b.dataset.go==="menu";location.hash=b.dataset.go;show();if(first)confetti();}});
+
+// reasons
+$("#cards").innerHTML=REASONS.map((r,i)=>`<button class="flip" aria-pressed="false" aria-label="Reason ${i+1}"><span class="q">${i+1}</span><span class="a">${r}</span></button>`).join("");
+$("#cards").addEventListener("click",e=>{const b=e.target.closest(".flip");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");});
+
+// coupons (remembered on this phone only)
+let used=[];try{used=JSON.parse(localStorage.getItem("bday-coupons")||"[]")}catch(e){}
+function drawCoupons(){
+  $("#couponList").innerHTML=COUPONS.map((c,i)=>`<div class="coupon ${used.includes(i)?"used":""}"><div><small>Love coupon No. ${String(i+1).padStart(2,"0")}</small><b>${c}</b></div><button data-c="${i}">${used.includes(i)?"Undo":"Redeem"}</button></div>`).join("");
+}
+$("#couponList").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const i=+b.dataset.c;used=used.includes(i)?used.filter(x=>x!==i):[...used,i];try{localStorage.setItem("bday-coupons",JSON.stringify(used))}catch(e){}drawCoupons();});
+drawCoupons();
+
+// quiz
+const QUIZ=[
+ ["Where did we first meet?",["Rishikesh","Pushkar","Manali","A dating app"],1,"Correct. Ten days of silence and then you never stopped talking.","Wrong. It was Pushkar. I am telling your mother."],
+ ["Where did we spend your birthday in 2024?",["Goa","Stuck in traffic","Rann of Kutch","Your office"],2,"Rann of Kutch. White sand, a tent and us.","It was the Rann of Kutch. The big white desert. Ring any bells?"],
+ ["Which trek turned us into best friends?",["Hampta Pass","Triund","Sar Pass","The walk to the chai stall"],2,"Sar Pass. Best booking I ever made.","Sar Pass, Param. The one with all the snow. And me."],
+ ["What did you bring to my door at midnight on 31 July 2024?",["A cake","Excuses","Flowers","Your laundry"],0,"A cake, from Chandigarh to Banswara. Still the best delivery ever.","It was a cake. You carried it across states. How do you not remember?"],
+ ["When did we get married?",["25 May 2025","19 September 2024","7 June 2025","Wait, we are married?"],2,"7 June 2025. You may keep your wife.","7 June 2025. Write it on your hand."],
+ ["Who is the luckier one?",["Me (Param)","Garima","Both of us","The cake"],-1,"Correct. Every answer was correct. I just like hearing it.",""]
+];
+let qi=0,score=0;
+function drawQ(){
+  if(qi>=QUIZ.length){
+    $("#qStep").textContent="Result";$("#qText").textContent=`${score} out of ${QUIZ.length}`;
+    $("#qOpts").innerHTML="";$("#qSay").textContent=score>=5?"Certified husband material. Prize: one forehead kiss.":score>=3?"Passable. You are lucky you are cute.":"Shocking. You owe me one long drive.";
+    $("#qNext").hidden=false;$("#qNext").textContent="Play again";if(score>=5)confetti();return;
+  }
+  const [q,o]=QUIZ[qi];$("#qStep").textContent=`Question ${qi+1} of ${QUIZ.length}`;$("#qText").textContent=q;$("#qSay").textContent="";$("#qNext").hidden=true;
+  $("#qOpts").innerHTML=o.map((t,i)=>`<button class="opt" data-o="${i}">${t}</button>`).join("");
+}
+$("#qOpts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;const [,,ans,yes,no]=QUIZ[qi],i=+b.dataset.o,ok=ans<0||i===ans;
+  document.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===ans)x.classList.add("right")});
+  b.classList.add(ok?"right":"wrong");if(ok)score++;$("#qSay").textContent=ok?yes:no;
+  $("#qNext").hidden=false;$("#qNext").textContent=qi===QUIZ.length-1?"See my score":"Next question";
+});
+$("#qNext").onclick=()=>{if(qi>=QUIZ.length){qi=0;score=0}else qi++;drawQ();};
+drawQ();
+
+// the button
+const NOPE=["I said do not press.","Param. Seriously.","You never listen, do you?","Fine. You win one extra hug.","Okay, that is enough, birthday boy.","Stop. Go open your presents."];let np=0;
+$("#nope").onclick=()=>{$("#nopeMsg").textContent=NOPE[np%NOPE.length];if(np%NOPE.length===3)confetti();np++;};
+
+// cake
+$("#blow").onclick=()=>{
+  const lit=!$("#cake").classList.contains("out");
+  $("#cake").classList.toggle("out",lit);
+  $("#blow").textContent=lit?"Light them again":"Blow out the candles";
+  $("#wishMsg").innerHTML=lit?"<strong>Twenty nine looks good on you, Param</strong>I hope it comes true. I love you, today and every ordinary day after it.":"";
+  if(lit)confetti();
+};
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("#confetti"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,col=["#d9b36a","#c9727f","#f3e9d6","#9fb0c7","#8f2f3d"];
+  const P=Array.from({length:130},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,r:4+Math.random()*5,vx:-1+Math.random()*2,vy:2+Math.random()*3.5,a:Math.random()*6,c:col[Math.random()*col.length|0]}));
+  let t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.12;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});if(++t<260)requestAnimationFrame(f);else x.clearRect(0,0,W,H);})();
+}
+const EMO={story:"🗺️",reasons:"💛",quiz:"🧠",coupons:"🎟️",letter:"💌",wish:"🎂"};
+for(const k in EMO)document.querySelector(`#${k} .head`).dataset.e=EMO[k];
+const STEP=["🧘","🏔️","🎂","💞","🏜️","🎨","💍","🥳","🪂","⛰️","🎉"];
+document.querySelectorAll(".line h3").forEach((h,i)=>h.textContent=`${STEP[i]||"✨"} ${h.textContent}`);
+show();
+</script>
+</body>
+</html>
